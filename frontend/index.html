@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер цепочки поставок</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Трекер продовольственной цепочки</h1>
+        <div id="integrity-status" class="integrity-banner">
+            Проверка целостности...
+        </div>
+    </header>
+
+    <main>
+        <!-- Левая зона: форма добавления события -->
+        <section id="form-zone">
+            <h2>Добавить событие</h2>
+            <form id="event-form">
+                <div class="form-group">
+                    <label for="participant">Участник</label>
+                    <select id="participant" required>
+                        <option value="">Выберите участника</option>
+                        <option value="farm">🌾 Ферма</option>
+                        <option value="processor">🏭 Переработчик</option>
+                        <option value="logistics">🚛 Логистика</option>
+                        <option value="store">🏪 Магазин</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="batch-id">ID партии</label>
+                    <input type="text" id="batch-id" placeholder="например, BATCH-001" required>
+                </div>
+
+                <!-- Ферма: продукт -->
+                <div class="form-group field-product hidden">
+                    <label for="product">Продукт</label>
+                    <input type="text" id="product" placeholder="Пшеница, молоко, яблоки...">
+                </div>
+
+                <!-- Общее: локация -->
+                <div class="form-group field-location hidden">
+                    <label for="location">Локация</label>
+                    <input type="text" id="location" placeholder="Краснодарский край">
+                </div>
+
+                <!-- Логистика: пункт назначения -->
+                <div class="form-group field-destination hidden">
+                    <label for="destination">Пункт назначения</label>
+                    <input type="text" id="destination" placeholder="Москва, склад №3">
+                </div>
+
+                <!-- Логистика: транспорт -->
+                <div class="form-group field-vehicle hidden">
+                    <label for="vehicle">Транспорт</label>
+                    <select id="vehicle">
+                        <option value="">Выберите тип</option>
+                        <option value="Рефрижератор">Рефрижератор</option>
+                        <option value="Фура">Фура</option>
+                        <option value="Ж/Д вагон">Ж/Д вагон</option>
+                        <option value="Авиагруз">Авиагруз</option>
+                    </select>
+                </div>
+
+                <!-- Переработчик: продукт на выходе -->
+                <div class="form-group field-product-out hidden">
+                    <label for="product-out">Продукт на выходе</label>
+                    <input type="text" id="product-out" placeholder="Мука, сыр, сок...">
+                </div>
+
+                <!-- Вес -->
+                <div class="form-group field-weight hidden">
+                    <label for="weight">Вес (кг)</label>
+                    <input type="number" id="weight" step="0.1" min="0" placeholder="500.0">
+                </div>
+
+                <!-- Переработчик: вес на входе / на выходе -->
+                <div class="form-group field-weight-in hidden">
+                    <label for="weight-in">Вес на входе (кг)</label>
+                    <input type="number" id="weight-in" step="0.1" min="0" placeholder="500.0">
+                </div>
+                <div class="form-group field-weight-out hidden">
+                    <label for="weight-out">Вес на выходе (кг)</label>
+                    <input type="number" id="weight-out" step="0.1" min="0" placeholder="450.0">
+                </div>
+
+                <!-- Температура -->
+                <div class="form-group field-temperature hidden">
+                    <label for="temperature">Температура (°C)</label>
+                    <input type="number" id="temperature" step="0.1" placeholder="-18.0">
+                </div>
+
+                <!-- Магазин: цена -->
+                <div class="form-group field-price hidden">
+                    <label for="price">Цена (₽/кг)</label>
+                    <input type="number" id="price" step="0.01" min="0" placeholder="89.90">
+                </div>
+
+                <!-- Магазин: срок годности -->
+                <div class="form-group field-shelf-life hidden">
+                    <label for="shelf-life">Срок годности</label>
+                    <input type="text" id="shelf-life" placeholder="до 2026-05-01">
+                </div>
+
+                <!-- Описание (общее) -->
+                <div class="form-group field-description hidden">
+                    <label for="description">Описание</label>
+                    <input type="text" id="description" placeholder="Дополнительная информация">
+                </div>
+
+                <button type="submit" id="submit-btn">Добавить блок</button>
+                <div id="form-message" class="form-message"></div>
+            </form>
+        </section>
+
+        <!-- Правая зона: визуализация цепочки -->
+        <section id="chain-zone">
+            <div class="chain-header">
+                <h2>Цепочка блоков</h2>
+                <div class="filter-group">
+                    <input type="text" id="batch-filter" placeholder="Фильтр по batch ID...">
+                    <button id="clear-filter" class="btn-clear" title="Сбросить фильтр">&times;</button>
+                </div>
+            </div>
+            <div id="chain-container">
+                <!-- Блоки рендерятся динамически -->
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
